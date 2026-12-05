@@ -1,6 +1,6 @@
 # FPF Thinking Map: example maps
 
-[![FPF Thinking Map MCP connector](https://glama.ai/mcp/connectors/com.consolidare-continuum/fpf-thinking-map/badges/score.svg)](https://glama.ai/mcp/connectors/com.consolidare-continuum/fpf-thinking-map)
+[![FPF Thinking Map MCP connector](https://glama.ai/mcp/connectors/com.consolidare-continuum/fpf-thinking-map/badges/score.svg)](https://glama.ai/mcp/connectors/com.consolidare-continuum/fpf-thinking-map) [![mcptry](https://mcptry.com/badge/com.consolidare-continuum/fpf-thinking-map)](https://mcptry.com/servers/com.consolidare-continuum/fpf-thinking-map)
 
 Ready-to-use workflow maps for [FPF Thinking Map](https://fpf.consolidare-continuum.com/?ref=github), an MCP server that tells an AI agent whether its next move is allowed right now, and if not, exactly what is missing: a piece of evidence, a role, or a human approval.
 
