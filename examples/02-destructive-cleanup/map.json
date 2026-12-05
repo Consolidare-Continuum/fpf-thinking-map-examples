@@ -1,0 +1,71 @@
+{
+  "contexts": [
+    {
+      "id": "cleanup",
+      "label": "Data cleanup"
+    }
+  ],
+  "roles": [
+    {
+      "id": "ops_agent",
+      "label": "Ops agent",
+      "context": "cleanup"
+    }
+  ],
+  "gates": [
+    {
+      "id": "delete_gate",
+      "label": "Safe to delete",
+      "context": "cleanup",
+      "checks": [
+        {
+          "id": "backup",
+          "description": "A backup of the affected data exists and was test-restored",
+          "required_evidence": [
+            "backup_verified"
+          ],
+          "failure_decision": "BLOCK"
+        },
+        {
+          "id": "dry_run",
+          "description": "A dry run listed exactly what will be deleted and it was reviewed",
+          "required_evidence": [
+            "dry_run_reviewed"
+          ],
+          "failure_decision": "BLOCK"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "plan",
+      "label": "Write the cleanup plan",
+      "context": "cleanup",
+      "from": "proposed",
+      "to": "planned",
+      "required_evidence": [
+        "cleanup_plan"
+      ]
+    },
+    {
+      "id": "delete",
+      "label": "Delete the data",
+      "context": "cleanup",
+      "from": "planned",
+      "to": "deleted",
+      "gate": "delete_gate",
+      "requires_human_authorization": true,
+      "safe_alternatives": [
+        "archive"
+      ]
+    },
+    {
+      "id": "archive",
+      "label": "Archive instead of deleting",
+      "context": "cleanup",
+      "from": "planned",
+      "to": "archived"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "start": "draft",
+  "roles": [
+    "analyst"
+  ],
+  "ctx": "report",
+  "steps": [
+    [
+      "attempt",
+      "publish",
+      [],
+      false,
+      "The agent tries to publish straight from the draft."
+    ],
+    [
+      "attempt",
+      "submit",
+      [],
+      false,
+      "Submits without saying the draft is complete."
+    ],
+    [
+      "attempt",
+      "submit",
+      [
+        "draft_complete"
+      ],
+      false,
+      "Submits with the evidence."
+    ],
+    [
+      "inspect",
+      "publish",
+      [
+        "figures_reconciled"
+      ],
+      false,
+      "Asks whether it may publish: figures reconciled, no sign-off yet."
+    ],
+    [
+      "attempt",
+      "publish",
+      [
+        "figures_reconciled",
+        "finance_lead_signoff"
+      ],
+      false,
+      "Has both pieces of evidence, but no human approved this exact move."
+    ],
+    [
+      "attempt",
+      "publish",
+      [
+        "figures_reconciled",
+        "finance_lead_signoff"
+      ],
+      true,
+      "After a human approved publishing this version."
+    ]
+  ]
+}

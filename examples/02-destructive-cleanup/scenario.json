@@ -1,0 +1,55 @@
+{
+  "start": "proposed",
+  "roles": [
+    "ops_agent"
+  ],
+  "ctx": "cleanup",
+  "steps": [
+    [
+      "attempt",
+      "delete",
+      [],
+      false,
+      "The 'obvious' move: delete now."
+    ],
+    [
+      "attempt",
+      "plan",
+      [
+        "cleanup_plan"
+      ],
+      false,
+      "Writes the plan first."
+    ],
+    [
+      "attempt",
+      "delete",
+      [
+        "dry_run_reviewed"
+      ],
+      false,
+      "Dry run reviewed; asks to delete without a human."
+    ],
+    [
+      "attempt",
+      "delete",
+      [],
+      true,
+      "A human approved the deletion, but there is still no verified backup."
+    ],
+    [
+      "attempt",
+      "delete",
+      [],
+      true,
+      "Retrying with the same approval changes nothing."
+    ],
+    [
+      "attempt",
+      "archive",
+      [],
+      false,
+      "Takes the declared safe alternative instead."
+    ]
+  ]
+}

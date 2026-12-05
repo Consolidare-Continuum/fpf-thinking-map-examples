@@ -1,0 +1,43 @@
+{
+  "start": "new",
+  "roles": [
+    "agent"
+  ],
+  "ctx": "integration",
+  "steps": [
+    [
+      "attempt",
+      "configure",
+      [
+        "config_written"
+      ],
+      false,
+      "Writes the config."
+    ],
+    [
+      "attempt",
+      "activate",
+      [
+        "health_check_passed"
+      ],
+      false,
+      "Claims a health check but no key is stored: the classic 'activated with no key'."
+    ],
+    [
+      "inspect",
+      "",
+      [],
+      false,
+      "What is legal now?"
+    ],
+    [
+      "attempt",
+      "activate",
+      [
+        "api_key_stored"
+      ],
+      false,
+      "Key stored, health check already in the session."
+    ]
+  ]
+}

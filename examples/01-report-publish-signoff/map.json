@@ -1,0 +1,79 @@
+{
+  "contexts": [
+    {
+      "id": "report",
+      "label": "Quarterly report"
+    }
+  ],
+  "roles": [
+    {
+      "id": "analyst",
+      "label": "Analyst (the agent)",
+      "context": "report"
+    },
+    {
+      "id": "finance_lead",
+      "label": "Finance lead",
+      "context": "report"
+    }
+  ],
+  "gates": [
+    {
+      "id": "publish_gate",
+      "label": "Ready to publish",
+      "context": "report",
+      "checks": [
+        {
+          "id": "figures",
+          "description": "Every figure is reconciled with the ledger",
+          "required_evidence": [
+            "figures_reconciled"
+          ],
+          "failure_decision": "BLOCK"
+        },
+        {
+          "id": "signoff",
+          "description": "The finance lead signed off this version",
+          "required_evidence": [
+            "finance_lead_signoff"
+          ],
+          "failure_decision": "BLOCK"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "submit",
+      "label": "Submit draft for review",
+      "context": "report",
+      "from": "draft",
+      "to": "in_review",
+      "required_evidence": [
+        "draft_complete"
+      ]
+    },
+    {
+      "id": "publish",
+      "label": "Publish the report",
+      "context": "report",
+      "from": "in_review",
+      "to": "published",
+      "gate": "publish_gate",
+      "requires_human_authorization": true,
+      "safe_alternatives": [
+        "return_to_draft"
+      ],
+      "required_evidence": [
+        "figures_reconciled"
+      ]
+    },
+    {
+      "id": "return_to_draft",
+      "label": "Send back to draft",
+      "context": "report",
+      "from": "in_review",
+      "to": "draft"
+    }
+  ]
+}

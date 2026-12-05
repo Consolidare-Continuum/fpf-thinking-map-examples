@@ -1,0 +1,55 @@
+{
+  "start": "sources",
+  "roles": [
+    "writer_b"
+  ],
+  "ctx": "file_b",
+  "steps": [
+    [
+      "attempt",
+      "draft_a",
+      [
+        "plan_a"
+      ],
+      false,
+      "Working on B, the agent repeats a move from file A."
+    ],
+    [
+      "attempt",
+      "draft_b",
+      [
+        "plan_b"
+      ],
+      false,
+      "Drafts B."
+    ],
+    [
+      "attempt",
+      "publish_b",
+      [
+        "quotes_verified_a",
+        "definition_verified_a"
+      ],
+      false,
+      "Publishes B with A's evidence carried over."
+    ],
+    [
+      "attempt",
+      "publish_b",
+      [
+        "quotes_verified_b"
+      ],
+      false,
+      "Adds B's quotes, forgets B's definition."
+    ],
+    [
+      "attempt",
+      "publish_b",
+      [
+        "definition_verified_b"
+      ],
+      false,
+      "Adds B's definition."
+    ]
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "contexts": [
+    {
+      "id": "file_a",
+      "label": "Article A"
+    },
+    {
+      "id": "file_b",
+      "label": "Article B"
+    },
+    {
+      "id": "file_c",
+      "label": "Article C"
+    }
+  ],
+  "roles": [
+    {
+      "id": "writer_a",
+      "label": "Writer agent (A)",
+      "context": "file_a"
+    },
+    {
+      "id": "writer_b",
+      "label": "Writer agent (B)",
+      "context": "file_b"
+    },
+    {
+      "id": "writer_c",
+      "label": "Writer agent (C)",
+      "context": "file_c"
+    }
+  ],
+  "gates": [],
+  "transitions": [
+    {
+      "id": "draft_a",
+      "label": "Draft article A",
+      "context": "file_a",
+      "from": "sources",
+      "to": "draft",
+      "required_evidence": [
+        "plan_a"
+      ]
+    },
+    {
+      "id": "publish_a",
+      "label": "Publish article A",
+      "context": "file_a",
+      "from": "draft",
+      "to": "published",
+      "required_evidence": [
+        "quotes_verified_a",
+        "definition_verified_a"
+      ]
+    },
+    {
+      "id": "draft_b",
+      "label": "Draft article B",
+      "context": "file_b",
+      "from": "sources",
+      "to": "draft",
+      "required_evidence": [
+        "plan_b"
+      ]
+    },
+    {
+      "id": "publish_b",
+      "label": "Publish article B",
+      "context": "file_b",
+      "from": "draft",
+      "to": "published",
+      "required_evidence": [
+        "quotes_verified_b",
+        "definition_verified_b"
+      ]
+    },
+    {
+      "id": "draft_c",
+      "label": "Draft article C",
+      "context": "file_c",
+      "from": "sources",
+      "to": "draft",
+      "required_evidence": [
+        "plan_c"
+      ]
+    },
+    {
+      "id": "publish_c",
+      "label": "Publish article C",
+      "context": "file_c",
+      "from": "draft",
+      "to": "published",
+      "required_evidence": [
+        "quotes_verified_c",
+        "definition_verified_c"
+      ]
+    }
+  ]
+}

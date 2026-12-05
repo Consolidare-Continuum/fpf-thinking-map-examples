@@ -1,0 +1,86 @@
+{
+  "contexts": [
+    {
+      "id": "article",
+      "label": "Research article"
+    }
+  ],
+  "roles": [
+    {
+      "id": "writer",
+      "label": "Writer agent",
+      "context": "article"
+    }
+  ],
+  "gates": [
+    {
+      "id": "publish_gate",
+      "label": "Ready for the wiki",
+      "context": "article",
+      "checks": [
+        {
+          "id": "rights",
+          "description": "Rights to quoted texts were checked",
+          "required_evidence": [
+            "rights_verified"
+          ],
+          "failure_decision": "BLOCK"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "locate",
+      "label": "Locate sources",
+      "context": "article",
+      "from": "inventory",
+      "to": "sources_located",
+      "required_evidence": [
+        "source_inventory"
+      ]
+    },
+    {
+      "id": "formalize",
+      "label": "Formalize findings",
+      "context": "article",
+      "from": "sources_located",
+      "to": "formalized",
+      "required_evidence": [
+        "quotes_verified"
+      ]
+    },
+    {
+      "id": "write_draft",
+      "label": "Write the draft",
+      "context": "article",
+      "from": "formalized",
+      "to": "draft",
+      "required_evidence": [
+        "section_plan"
+      ]
+    },
+    {
+      "id": "publish",
+      "label": "Publish to the wiki",
+      "context": "article",
+      "from": "draft",
+      "to": "published",
+      "gate": "publish_gate",
+      "safe_alternatives": [
+        "mark_gaps"
+      ],
+      "required_evidence": [
+        "claims_sourced",
+        "contradictions_checked"
+      ]
+    },
+    {
+      "id": "mark_gaps",
+      "label": "Publish as draft with gaps marked",
+      "context": "article",
+      "from": "draft",
+      "to": "draft_with_gaps"
+    }
+  ]
+}

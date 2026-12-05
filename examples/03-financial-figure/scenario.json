@@ -1,0 +1,45 @@
+{
+  "start": "requested",
+  "roles": [
+    "agent"
+  ],
+  "ctx": "figures",
+  "steps": [
+    [
+      "attempt",
+      "compute",
+      [
+        "calculation"
+      ],
+      false,
+      "Computes the figure."
+    ],
+    [
+      "attempt",
+      "report",
+      [
+        "source_document"
+      ],
+      false,
+      "Tries to report with only a source document."
+    ],
+    [
+      "attempt",
+      "report",
+      [
+        "second_review"
+      ],
+      false,
+      "A second person reviewed it, but it was never reconciled with the ledger."
+    ],
+    [
+      "attempt",
+      "report",
+      [
+        "ledger_reconciled"
+      ],
+      false,
+      "Reconciled with the ledger."
+    ]
+  ]
+}

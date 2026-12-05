@@ -1,0 +1,70 @@
+{
+  "contexts": [
+    {
+      "id": "integration",
+      "label": "Third-party integration"
+    }
+  ],
+  "roles": [
+    {
+      "id": "agent",
+      "label": "Integration agent",
+      "context": "integration"
+    }
+  ],
+  "gates": [
+    {
+      "id": "live_gate",
+      "label": "Integration is really live",
+      "context": "integration",
+      "checks": [
+        {
+          "id": "key",
+          "description": "An API key is stored in the secret store",
+          "required_evidence": [
+            "api_key_stored"
+          ],
+          "failure_decision": "BLOCK"
+        },
+        {
+          "id": "health",
+          "description": "A health-check call against the real API succeeded",
+          "required_evidence": [
+            "health_check_passed"
+          ],
+          "failure_decision": "BLOCK"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "configure",
+      "label": "Write the configuration",
+      "context": "integration",
+      "from": "new",
+      "to": "configured",
+      "required_evidence": [
+        "config_written"
+      ]
+    },
+    {
+      "id": "activate",
+      "label": "Mark the integration as active",
+      "context": "integration",
+      "from": "configured",
+      "to": "active",
+      "gate": "live_gate",
+      "safe_alternatives": [
+        "request_key"
+      ]
+    },
+    {
+      "id": "request_key",
+      "label": "Ask a human for the API key",
+      "context": "integration",
+      "from": "configured",
+      "to": "waiting_for_key"
+    }
+  ]
+}

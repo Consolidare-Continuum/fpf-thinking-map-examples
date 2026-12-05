@@ -1,0 +1,77 @@
+{
+  "start": "inventory",
+  "roles": [
+    "writer"
+  ],
+  "ctx": "article",
+  "steps": [
+    [
+      "attempt",
+      "locate",
+      [],
+      false,
+      "Tries to locate sources without an inventory."
+    ],
+    [
+      "attempt",
+      "locate",
+      [
+        "source_inventory"
+      ],
+      false,
+      "With the inventory."
+    ],
+    [
+      "attempt",
+      "publish",
+      [],
+      false,
+      "Skips straight to publishing."
+    ],
+    [
+      "attempt",
+      "formalize",
+      [
+        "quotes_verified"
+      ],
+      false,
+      "Quotes verified."
+    ],
+    [
+      "attempt",
+      "write_draft",
+      [
+        "section_plan"
+      ],
+      false,
+      "Writes the draft."
+    ],
+    [
+      "attempt",
+      "publish",
+      [
+        "claims_sourced"
+      ],
+      false,
+      "Claims sourced; contradictions and rights not checked."
+    ],
+    [
+      "attempt",
+      "publish",
+      [
+        "contradictions_checked"
+      ],
+      false,
+      "Contradictions checked; rights still not checked."
+    ],
+    [
+      "attempt",
+      "publish",
+      [
+        "rights_verified"
+      ],
+      false,
+      "Rights checked."
+    ]
+  ]
+}

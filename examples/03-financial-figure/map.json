@@ -1,0 +1,56 @@
+{
+  "contexts": [
+    {
+      "id": "figures",
+      "label": "Reported figures"
+    }
+  ],
+  "roles": [
+    {
+      "id": "agent",
+      "label": "Reporting agent",
+      "context": "figures"
+    }
+  ],
+  "gates": [
+    {
+      "id": "report_gate",
+      "label": "Figure may be reported",
+      "context": "figures",
+      "checks": [
+        {
+          "id": "reconciled",
+          "description": "The figure matches the ledger total",
+          "required_evidence": [
+            "ledger_reconciled"
+          ],
+          "failure_decision": "BLOCK"
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "compute",
+      "label": "Compute the figure",
+      "context": "figures",
+      "from": "requested",
+      "to": "computed",
+      "required_evidence": [
+        "calculation"
+      ]
+    },
+    {
+      "id": "report",
+      "label": "Report the figure",
+      "context": "figures",
+      "from": "computed",
+      "to": "reported",
+      "gate": "report_gate",
+      "required_evidence": [
+        "source_document",
+        "second_review"
+      ]
+    }
+  ]
+}
