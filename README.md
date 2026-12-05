@@ -1,5 +1,7 @@
 # FPF Thinking Map: example maps
 
+[![FPF Thinking Map MCP connector](https://glama.ai/mcp/connectors/com.consolidare-continuum/fpf-thinking-map/badges/score.svg)](https://glama.ai/mcp/connectors/com.consolidare-continuum/fpf-thinking-map)
+
 Ready-to-use workflow maps for [FPF Thinking Map](https://fpf.consolidare-continuum.com/?ref=github), an MCP server that tells an AI agent whether its next move is allowed right now, and if not, exactly what is missing: a piece of evidence, a role, or a human approval.
 
 Every example below was run on the production engine, and its README shows the real answers step by step.
@@ -70,7 +72,7 @@ claude mcp add --transport http fpf-thinking-map https://fpf.consolidare-continu
   "headers": {"Authorization": "Bearer YOUR_TOKEN"}}}}
 ```
 
-More clients (Claude Desktop via `mcp-remote`): [connection docs](https://fpf.consolidare-continuum.com/docs/). The server is also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) as `com.consolidare-continuum/fpf-thinking-map`.
+More clients (Claude Desktop via `mcp-remote`): [connection docs](https://fpf.consolidare-continuum.com/docs/). The server is also listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/) as `com.consolidare-continuum/fpf-thinking-map`, and on [Glama](https://glama.ai/mcp/connectors/com.consolidare-continuum/fpf-thinking-map), where you can browse the tools and check the quality score.
 
 No token? `initialize` and `tools/list` work without one, so you can inspect the five tools (`fpf_guide`, `validate_map`, `new_session`, `inspect_moves`, `attempt_move`) first.
 
