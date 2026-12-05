@@ -53,7 +53,7 @@ The agent calls `inspect_moves` / `attempt_move` before acting and gets one of:
 
 - Evidence listed in a transition's `required_evidence` is always required: a missing piece returns `collect_evidence` and names it.
 - A gate check with `"failure_decision": "BLOCK"` is a hard refusal: retries and even a human approval do not get past it.
-- A gate check **without** `failure_decision` only *abstains* when its evidence is missing, and an abstaining gate does not stop the move. Use `required_evidence` or `BLOCK` for anything that must hold.
+- A gate check **without** `failure_decision` only *abstains* when its evidence is missing, and an abstaining gate does not stop the move. Use `required_evidence` or `BLOCK` for anything that must hold. `validate_map` lists every such check under `warnings` (the map stays valid, since advisory checks are allowed).
 - Evidence ids are trusted as given. In autonomous runs, evidence such as `backup_verified` should come from the tool that did the check, not from the model's own claim.
 
 ## Connect
